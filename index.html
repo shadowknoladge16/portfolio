@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Nochie Christian Aime · Portfolio</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo-area">
+        <div class="logo-icon"><img src="logo.jpeg.png" alt="logo.jpeg" style="height: 80px; width: 80px;"></div>
+        
+      </div>
+      <nav>
+        <a href="#profil" class="active">Accueil</a>
+        <a href="#infos">À propos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SECTION PROFIL -->
+  <section id="profil" class="fade-section">
+    <div class="container">
+      <div class="profil-grid">
+        <div class="profil-photo">
+          <!-- Photo de profil (placeholder élégant) -->
+          <img src="photo1.jpeg.jpeg" alt="photo1.jpeg" style="height: 300px; width: 300px;">
+        </div>
+        <div class="profil-bio">
+          <h2><span class="logo-name">Nochie Christian Aime</span></h2>
+          <div class="tagline">Développeur web · Créateur d'expériences</div>
+          <p>Passionné par le code et le design, je transforme les idées en interfaces web élégantes, fluides et accessibles. Avec une approche centrée sur l'utilisateur, je donne vie à des projets digitaux modernes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION INFORMATIONS PERSONNELLES -->
+  <section id="infos" class="fade-section">
+    <div class="container">
+      <h3 class="section-title">À propos · Contact direct</h3>
+      <div class="infos-grid">
+        <div class="info-card">
+          <span class="info-icon">📲</span>
+          <div class="info-text"><strong>Téléphone</strong> 678375481 / 658576621</div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">📧</span>
+          <div class="info-text"><strong>Email</strong> <a href="mailto:nochiechristianaime9@gmail.com" style="color:#1a2a40; font-weight:500;">nochiechristianaime9@gmail.com</a></div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">⏱</span>
+          <div class="info-text"><strong>Disponible</strong> Freelance · Remote</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION CONTACT (formulaire) -->
+  <section id="contact" class="fade-section">
+    <div class="container">
+      <h3 class="section-title">Écrivez-moi</h3>
+      <div class="form-card">
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="fullname">Nom complet</label>
+            <input type="text" id="fullname" placeholder="Votre nom" required>
+            <div id="nameError" class="error-msg"> Lettres, espaces et accents acceptés</div>
+          </div>
+          <div class="form-group">
+            <label for="phone">Numéro de téléphone</label>
+            <input type="tel" id="phone" placeholder="Ex: 678375481" required>
+            <div id="phoneError" class="error-msg">Uniquement des chiffres</div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email (Gmail)</label>
+            <input type="email" id="email" placeholder="exemple@gmail.com" required>
+            <div id="emailError" class="error-msg">  Doit contenir @gmail.com</div>
+          </div>
+          <button type="submit" class="btn-submit">Envoyer</button>
+          <p id="formSuccess" style="margin-top:1.2rem; color:#1e7e34; font-weight:500; display:none;">✅ Message envoyé (simulation)</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-contacts">
+        <span>📞 678375481 / 658576621</span>
+        <span>✉️ nochiechristianaime9@gmail.com</span>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 Nochie Christian Aime · 
+        <a href="#profil">retour haut ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP (bonus) -->
+  <button class="back-top" id="backTopBtn" aria-label="Retour en haut">↑</button>
+
+  <!-- JAVASCRIPT (validation + animations) -->
+  <script>
+    (function() {
+      "use strict";
+
+      // ---------- BACK TO TOP (scroll) ----------
+      const backBtn = document.getElementById('backTopBtn');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+          backBtn.classList.add('visible');
+        } else {
+          backBtn.classList.remove('visible');
+        }
+      });
+      backBtn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ---------- SCROLL ANIMATION (fade sections) ----------
+      const fadeElements = document.querySelectorAll('.fade-section');
+      function checkVisibility() {
+        const windowHeight = window.innerHeight;
+        fadeElements.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < windowHeight - 80 && rect.bottom > 40) {
+            el.classList.add('visible');
+          } else {
+            // optionnel : on garde visible après première apparition
+            // mais on laisse visible pour l'expérience
+            if (el.classList.contains('visible')) return;
+          }
+        });
+      }
+      // initial check
+      setTimeout(checkVisibility, 100);
+      window.addEventListener('scroll', checkVisibility);
+      window.addEventListener('resize', checkVisibility);
+
+      // ---------- FORMULAIRE VALIDATION ----------
+      const form = document.getElementById('contactForm');
+      const fullname = document.getElementById('fullname');
+      const phone = document.getElementById('phone');
+      const email = document.getElementById('email');
+
+      const nameError = document.getElementById('nameError');
+      const phoneError = document.getElementById('phoneError');
+      const emailError = document.getElementById('emailError');
+      const successMsg = document.getElementById('formSuccess');
+
+      // pattern pour nom : lettres, espaces, accents, tirets
+      const namePattern = /^[A-Za-zÀ-ÖØ-öø-ÿ\s\-']+$/;
+      // pattern phone: uniquement chiffres
+      const phonePattern = /^[0-9]+$/;
+      // pattern email: doit contenir @gmail.com (avec lettres/chiffres avant)
+      const emailPattern = /^[A-Za-z0-9._%+\-]+@gmail\.com$/i;
+
+      function validateField(input, pattern, errorEl, customMsg) {
+        const val = input.value.trim();
+        if (val === '') {
+          errorEl.textContent = customMsg || 'Ce champ est requis.';
+          errorEl.classList.add('visible');
+          return false;
+        }
+        if (!pattern.test(val)) {
+          errorEl.textContent = customMsg || 'Format invalide.';
+          errorEl.classList.add('visible');
+          return false;
+        }
+        errorEl.classList.remove('visible');
+        return true;
+      }
+
+      // validation en temps réel (champs)
+      fullname.addEventListener('input', function() {
+        validateField(fullname, namePattern, nameError, '⚠️ Lettres, espaces, accents, tirets');
+      });
+      phone.addEventListener('input', function() {
+        validateField(phone, phonePattern, phoneError, '⚠️ Uniquement des chiffres');
+      });
+      email.addEventListener('input', function() {
+        validateField(email, emailPattern, emailError, '⚠️ Format: exemple@gmail.com');
+      });
+
+      // soumission
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        successMsg.style.display = 'none';
+
+        const isNameValid = validateField(fullname, namePattern, nameError, '⚠️ Lettres, espaces, accents, tirets');
+        const isPhoneValid = validateField(phone, phonePattern, phoneError, '⚠️ Uniquement des chiffres');
+        const isEmailValid = validateField(email, emailPattern, emailError, '⚠️ Format: exemple@gmail.com');
+
+        if (isNameValid && isPhoneValid && isEmailValid) {
+          successMsg.style.display = 'block';
+          // on peut reset après quelques secondes (optionnel)
+          setTimeout(() => {
+            successMsg.style.display = 'none';
+          }, 4000);
+          // petite simulation: on pourrait reset form mais on garde
+        } else {
+          // si un champ est invalide, on affiche un message global
+          // déjà géré par les erreurs individuelles
+        }
+      });
+
+      // petite correction: rendre le message d'erreur plus propre
+      // on initialise les messages par défaut
+      nameError.textContent = '⚠️ Lettres, espaces, accents, tirets';
+      phoneError.textContent = '⚠️ Uniquement des chiffres';
+      emailError.textContent = '⚠️ Format: exemple@gmail.com';
+
+      // s'assurer que les messages d'erreur ne soient pas visibles au départ
+      [nameError, phoneError, emailError].forEach(el => el.classList.remove('visible'));
+
+      // bonus: active nav link au scroll (simple)
+      const navLinks = document.querySelectorAll('nav a');
+      const sections = [document.getElementById('profil'), document.getElementById('infos'), document.getElementById('contact')];
+      window.addEventListener('scroll', function() {
+        let current = 'profil';
+        const scrollPos = window.scrollY + 100;
+        sections.forEach(sec => {
+          if (sec && sec.offsetTop <= scrollPos) {
+            current = sec.id;
+          }
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
